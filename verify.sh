@@ -32,7 +32,7 @@ while read -r code; do
 done < "$work/db.codes"
 jq -Rn '[inputs]|map({key:.,value:true})|from_entries' "$work/db.codes" > "$work/lite-site.json"
 for variant in full lite; do
-    if [[ $variant == full ]]; then archive=lanboat-allinone-rules.tar.gz; else archive=lanboat-allinone-rules-lite.tar.gz; fi
+    if [[ $variant == full ]]; then archive=proxysail-core-rules.tar.gz; else archive=proxysail-core-rules-lite.tar.gz; fi
     dest="$work/$variant"
     mkdir "$dest"
     tar -tzf "$root/$archive" > "$work/members"

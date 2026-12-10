@@ -12,7 +12,9 @@ diff -u "$work/before.paths" "$work/after.paths"
 for version in before after; do
     base=${!version}
     mkdir "$work/$version"
-    tar -xzf "$base/lanboat-allinone-rules.tar.gz" -C "$work/$version"
+    archives=("$base/"*-rules.tar.gz)
+    [[ ${#archives[@]} == 1 && -f ${archives[0]} ]] || fail "Expected one full rule archive in $base"
+    tar -xzf "${archives[0]}" -C "$work/$version"
 done
 export work
 # Worker expressions expand in the child shell.

@@ -1,4 +1,4 @@
-# Lanboat Rules
+# ProxySail Rules
 
 适用于sing-box的路由规则数据，每天北京时间10:07自动构建并发布。
 
@@ -12,8 +12,8 @@
 | `geosite.dat` | 完整域名分类数据 |
 | `geosite-lite.dat` | 精简域名分类数据 |
 | `geosite-lite.db` | 精简版旧格式域名数据库 |
-| `lanboat-allinone-rules.tar.gz` | 全部分类的sing-box规则 |
-| `lanboat-allinone-rules-lite.tar.gz` | 精简分类的sing-box规则 |
+| `proxysail-core-rules.tar.gz` | 全部分类的sing-box规则 |
+| `proxysail-core-rules-lite.tar.gz` | 精简分类的sing-box规则 |
 | `SHA256SUMS` | 发布文件的校验值 |
 
 两个压缩包均包含可直接加载的SRS文件、分类索引及校验值。精简版减少分类数量，保留分类中的完整规则。

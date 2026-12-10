@@ -61,10 +61,10 @@ printf 'example\n' > "$work/package-work/geosite-lite-all.codes"
 for name in sources.json tools.json; do printf '{}\n' > "$work/package-stage/$name"; done
 printf 'fixture\n' > "$work/package-stage/README.md"
 bash "$ROOT/scripts/package.sh" "$work/package-stage" "$work/package-work"
-[[ -f $work/package-stage/lanboat-allinone-rules.tar.gz && -f $work/package-stage/lanboat-allinone-rules-lite.tar.gz ]] || fail 'Missing rule archives'
+[[ -f $work/package-stage/proxysail-core-rules.tar.gz && -f $work/package-stage/proxysail-core-rules-lite.tar.gz ]] || fail 'Missing rule archives'
 [[ ! -e $work/package-stage/sing-box-rules.tar.gz && ! -d $work/package-stage/srs ]] || fail 'Unexpected standalone rules'
-tar -xOzf "$work/package-stage/lanboat-allinone-rules.tar.gz" ./rules-index.json | jq -e 'length==4' >/dev/null
-tar -xOzf "$work/package-stage/lanboat-allinone-rules-lite.tar.gz" ./rules-index.json |
+tar -xOzf "$work/package-stage/proxysail-core-rules.tar.gz" ./rules-index.json | jq -e 'length==4' >/dev/null
+tar -xOzf "$work/package-stage/proxysail-core-rules-lite.tar.gz" ./rules-index.json |
     jq -e 'length==3 and all(.[]; .category != "us")' >/dev/null
 if [[ ${1:-} == --integration ]]; then
     for tool in geoview geo meta-rules-converter sing-box; do need "$tool"; done

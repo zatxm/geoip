@@ -7,14 +7,14 @@ for variant in full lite; do
     mkdir -p "$dest"
     if [[ $variant == full ]]; then
         cp -- "$stage/rules-index.json" "$dest/rules-index.json"
-        filename=lanboat-allinone-rules.tar.gz
+        filename=proxysail-core-rules.tar.gz
     else
         jq -Rn '[inputs]|map({key:.,value:true})|from_entries' "$work/geosite-lite-all.codes" > "$work/lite-site.json"
         jq --slurpfile config "$stage/build-config.json" --slurpfile sites "$work/lite-site.json" '
           [.[] | select(.kind == "asn" or (.kind == "geoip" and (.category as $name | $config[0].lite_geoip|index($name)) != null)
             or (.kind == "geosite" and $sites[0][.category] == true))]
         ' "$stage/rules-index.json" > "$dest/rules-index.json"
-        filename=lanboat-allinone-rules-lite.tar.gz
+        filename=proxysail-core-rules-lite.tar.gz
     fi
     while read -r relative; do
         mkdir -p "$dest/$(dirname -- "$relative")"
